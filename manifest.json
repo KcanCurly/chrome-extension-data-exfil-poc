@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Simple Data-Exfil PoC",
+    "version": "1.0.0",
+    "description": "Data exfil for post requests.",
+    "permissions": [
+      "webRequest"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts": [{
+        "matches": ["*://*/*"],
+        "run_at": "document_start",
+        "js": ["inject.js"]
+    }],
+    "web_accessible_resources": [{
+        "resources": ["exfil.js"],
+        "matches": ["*://*/*"]
+    }],
+    "action": {
+      "default_title": "Simple Data-Exfil PoC",
+      "default_popup": "popup.html"
+    }
+  }
+  
